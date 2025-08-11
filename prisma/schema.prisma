@@ -6,10 +6,13 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  // --- THIS IS THE ONLY LINE THAT CHANGES ---
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
+// Your models remain exactly the same. Prisma handles the conversion
+// of this schema into the correct SQL for PostgreSQL.
 model User {
   id        String    @id @default(cuid())
   email     String    @unique
